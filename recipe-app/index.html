@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>今晚吃什么菜谱</title>
-<meta name="claude:search" content="在韩国用的中文菜谱应用：181 道中餐和西餐，含高压锅专区。每样食材都有韩语搜索词，可一键复制或直接打开 Coupang、Gmarket 搜索。能按类型、时间、辣度筛选，安排菜单，自动合并购物清单，做菜时有分步模式和计时器。番茄红配蛋黄色的画风，每道菜一张手绘俯视图。也叫食谱、recipe app、买菜清单。">
+<meta name="claude:search" content="在韩国用的中文菜谱应用：181 道中餐和西餐，含高压锅专区。每样食材都有韩语搜索词，可一键复制或直接打开 Coupang、Gmarket 搜索。能按类型、时间、辣度筛选，安排菜单，自动合并购物清单，做菜时有分步模式和计时器。番茄红配蛋黄色，菜品配真实照片并注明作者和许可。也叫食谱、recipe app、买菜清单。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+QingKe+HuangYou&display=swap">
 <style>
@@ -34,8 +34,9 @@ header{background:var(--red);color:#fff;overflow:hidden}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;position:relative;min-height:270px}
 header h1{font-size:clamp(44px,8vw,76px)}
 header p{margin:10px 0 18px;font-size:17px;max-width:26em}
-header .txt{padding-block:28px;position:relative;z-index:1}
-#pan{position:absolute;right:-30px;top:50%;translate:0 -50%;width:min(52%,560px);height:auto}
+header .txt{padding:28px 20px 28px 0;position:relative;z-index:1}
+#wall{position:absolute;inset:0 calc(-1*max(0px,(100vw - 1240px)/2)) 0 auto;width:calc(46% + max(0px,(100vw - 1240px)/2));display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:3px}
+#wall a{display:block;min-height:0;overflow:hidden}#wall img{display:block;width:100%;height:100%;object-fit:cover}
 .search{display:flex;background:#fff;border-radius:12px;max-width:520px;overflow:hidden}
 .search input{flex:1;border:0;background:none;color:#2a1220;padding:0 16px;min-height:52px;font-size:17px;outline-offset:-3px}
 .search input::placeholder{color:#7d6670}
@@ -58,6 +59,12 @@ select,.in{min-height:44px;border-radius:10px;border:1.5px solid var(--line);bac
 .card{position:relative;display:flex;flex-direction:column}
 .pic{display:block;border-radius:14px;overflow:hidden}
 .pic svg{display:block;width:100%;height:auto;padding:12px}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.menu .pic img{aspect-ratio:1}
+.shot{grid-area:1/2/3/3;align-self:stretch;margin-block:-14px -24px;margin-right:calc(-1*max(16px,3vw) - max(0px,(100vw - 1240px)/2));min-height:360px;position:relative}
+.hero .wrap:has(.shot){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.credit{font-size:13px;color:var(--soft);margin-top:14px}
 .card h3{margin-top:10px;line-height:1.3}
 .card h3 a{text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0;border-radius:14px}
 .card p{font-size:14px;line-height:1.45;color:var(--soft);margin-top:2px}
@@ -162,17 +169,19 @@ dialog .bot .btn{min-height:64px;font-size:19px}dialog .btn.line{color:#fff}
 @media(max-width:900px){.jump{display:inline-flex}.cols,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  nav .wrap{padding-inline:4px;gap:0;justify-content:space-between}nav a{padding:0 8px;font-size:15px;gap:4px}
- header .wrap{min-height:236px;grid-template-columns:minmax(0,1fr)}header p{max-width:13em;font-size:16px}#pan{right:-120px;top:34%;width:300px}
+ header .wrap{grid-template-columns:minmax(0,1fr)}header p{font-size:16px}header .txt{padding:22px 0 16px}
+ #wall{position:static;width:auto;margin-inline:-16px;grid-template-columns:repeat(4,1fr);grid-template-rows:88px}#wall a:nth-child(n+5){display:none}
  .kinds button{font-size:16px;min-height:58px}
  .scr{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.scr .chip{flex:none}
  #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.pic svg{padding:6px}.card .fav{top:4px;right:4px}.card .add{top:4px;left:4px}
  .hero .wrap{grid-template-columns:minmax(0,1fr) 118px;gap:8px;align-items:start}.hero .wrap>svg{margin-top:44px;grid-area:1/2}.hero .act{grid-column:1/-1}
+ .hero .wrap:has(.shot){grid-template-columns:minmax(0,1fr);padding-top:0}.hero .shot{grid-area:auto;order:-1;margin:0 -16px 4px;min-height:0;height:62vw}
  .buy li{grid-template-columns:minmax(0,1fr)}.buy .go{grid-column:1;grid-row:auto;margin-top:6px}.go a{flex:1}
  .shop .buy li{grid-template-columns:44px minmax(0,1fr)}.shop .buy .go{grid-column:2}
  .menu li{grid-template-columns:72px minmax(0,1fr)}.menu .ctl{grid-column:1/-1;justify-content:space-between}
  #pcbox table{font-size:14px}
 }
-@media(prefers-reduced-motion:no-preference){.pic svg{transition:transform .25s}.card:hover .pic svg{transform:rotate(8deg) scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){.pic svg,.pic img{transition:transform .25s}.card:hover .pic svg{transform:rotate(8deg) scale(1.04)}.card:hover .pic img{transform:scale(1.05)}}
 </style>
 </head>
 <body>
@@ -186,7 +195,7 @@ dialog .bot .btn{min-height:64px;font-size:19px}dialog .btn.line{color:#fff}
   <div class="txt"><h1>今晚吃什么</h1>
   <p><span id="total">181</span> 道中餐和西餐，食材都配好韩语搜索词，点一下就去 Coupang 或 Gmarket 找。</p>
   <form class="search" id="sform"><input id="q" type="search" placeholder="菜名或手上的食材" aria-label="搜索菜名或食材" autocomplete="off"><button type="button" id="lucky">随便来一道</button></form></div>
-  <svg id="pan" viewBox="0 0 560 420" aria-hidden="true"></svg>
+  <div id="wall"></div>
  </div></header>
  <div class="kinds" id="kinds"></div>
  <div class="wrap">
@@ -241,6 +250,7 @@ dialog .bot .btn{min-height:64px;font-size:19px}dialog .btn.line{color:#fff}
 <script src="data/pressure.js"></script>
 <script src="data/west.js"></script>
 <script src="data/more.js"></script>
+<script src="data/photos.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>
 </body>

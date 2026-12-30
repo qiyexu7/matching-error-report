@@ -75,6 +75,11 @@ async function copy(text, msg) {
 const F = { kind: 'all', type: '', flags: [], q: '', sort: '', pot: 'f', icat: '', iq: '', serv: {} };
 try { F.pot = localStorage.getItem('ckb-pot') || 'f'; } catch {}
 
+/* ---------- 菜的图片：有照片用照片，没有就用手绘 ---------- */
+const PH = window.PHOTOS || {};
+const pic = (r, eager) => PH[r.id] ? `<img src="img/${r.id}.jpg" alt="${r.n}" width="800" height="600" decoding="async"${eager ? '' : ' loading="lazy"'}>` : dishArt(r);
+const credit = r => { const p = PH[r.id]; return p ? `<p class="credit">${p.near ? '图为相近菜式，仅供参考。' : ''}照片：<a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.by)}</a>，<a href="${esc(p.licurl)}" target="_blank" rel="noopener">${esc(p.lic)}</a>，经裁剪缩放</p>` : ''; };
+
 /* ---------- 菜谱列表 ---------- */
 const hotTxt = h => ['', '微辣', '中辣', '很辣'][h];
 const matchQ = (r, q) => q.split(/\s+/).every(w => (r.n + r.b + r.t + r.e).toLowerCase().includes(w) || r.ing.some(x => (ING[x.id].zh + ING[x.id].ko).toLowerCase().includes(w)));
@@ -85,7 +90,7 @@ function found() {
   if (F.sort) a = [...a].sort((x, y) => F.sort === 'i' ? x.ing.length - y.ing.length : x[F.sort] - y[F.sort] || x.m - y.m);
   return a;
 }
-const card = r => `<article class="card"><span class="pic" style="background:${GROUND[r.t]}">${dishArt(r)}</span>
+const card = r => `<article class="card"><span class="pic" style="background:${GROUND[r.t]}">${pic(r)}</span>
 <h3><a href="#${r.id}">${r.n}</a></h3><div class="meta"><span>${r.m} 分钟</span><span>${['', '简单', '一般', '有点难'][r.d]}</span>${r.h ? `<span class="hot">${hotTxt(r.h)}</span>` : ''}</div><p>${r.b}</p>
 <button class="add" data-add="${r.id}" aria-pressed="${!!D.menu[r.id]}" aria-label="把${r.n}加进菜单" title="加进菜单">${D.menu[r.id] ? ICON.check : ICON.plus}</button>
 <button class="fav" data-fav="${r.id}" aria-pressed="${!!D.favs[r.id]}" aria-label="收藏${r.n}" title="收藏">${ICON.heart}</button></article>`;
@@ -120,19 +125,19 @@ function drawDish(r) {
   const fresh = r.ing.filter(x => !'jx'.includes(ING[x.id].cat)), sea = r.ing.filter(x => 'jx'.includes(ING[x.id].cat));
   const row = (x, brief) => buyRow(x.id, amount(x, k), { brief, tag: (x.opt ? '<i class="tag" style="font-style:normal">可不放</i>' : '') + (D.have[x.id] ? '<i class="tag" style="font-style:normal">家里有</i>' : ''), cls: D.have[x.id] ? 'have' : '' });
   $('v-dish').innerHTML = `<div class="hero ${lt ? 'lt' : ''}" style="background:${GROUND[r.t]}"><div class="wrap"><div><a class="back" href="#recipes">← 所有菜谱</a><h1 class="dish">${r.n}</h1><p>${r.b}</p>
-<div class="meta"><span>${r.m} 分钟</span><span>${['', '简单', '一般', '有点难'][r.d]}</span><span>${r.h ? hotTxt(r.h) : '不辣'}</span><span>${r.e}</span></div></div>${dishArt(r)}
+<div class="meta"><span>${r.m} 分钟</span><span>${['', '简单', '一般', '有点难'][r.d]}</span><span>${r.h ? hotTxt(r.h) : '不辣'}</span><span>${r.e}</span></div></div>${PH[r.id] ? `<div class="shot">${pic(r, true)}</div>` : dishArt(r)}
 <div class="row act"><button class="btn red" data-cook style="background:#2a1220">开始做</button><button class="btn" style="background:#fff" data-add="${r.id}">${D.menu[r.id] ? ICON.check + '已在菜单里' : ICON.plus + '加进菜单'}</button><button class="btn" style="background:#fff" data-fav="${r.id}">${D.favs[r.id] ? '已收藏' : '收藏'}</button><button class="btn jump" data-jump style="background:#fff">看做法</button></div></div></div>
 <div class="wrap cols"><div><div class="head"><h2>要买的食材</h2><span class="step"><button data-serv="-1" aria-label="减一人份">−</button><output>${s} 人份</output><button data-serv="1" aria-label="加一人份">＋</button></span></div>
 <ul class="buy">${fresh.map(x => row(x)).join('')}</ul><p class="sub">调料</p><ul class="buy">${sea.map(x => row(x, true)).join('')}</ul></div>
 <div class="how" id="how"><div class="head"><h2>做法</h2></div>${r.p ? `<div class="press">${potSeg()}<div class="big">${F.pot === 'e' ? `高压档 ${r.p.e} 分钟` : `上汽后小火 ${r.p.f} 分钟`}</div><div>泄压：${r.p.r}。浮子阀落下、不出汽了才能开盖。液体至少 200 ml，肉菜不超过锅的三分之二，豆类和粥不超过一半。</div></div>` : ''}
-<ol class="steps">${r.w.map(w => `<li><div>${stepHTML(r, w)}</div></li>`).join('')}</ol><div class="note"><b>诀窍</b>${r.tip}</div>${s !== r.s ? `<p class="sub" style="font-weight:400">步骤里写的用量是 ${r.s} 人份，食材表已按 ${s} 人份换算。${s > r.s ? '量变多时，炒菜分两锅，炖煮时间不变。' : ''}</p>` : ''}</div></div>`;
+<ol class="steps">${r.w.map(w => `<li><div>${stepHTML(r, w)}</div></li>`).join('')}</ol><div class="note"><b>诀窍</b>${r.tip}</div>${credit(r)}${s !== r.s ? `<p class="sub" style="font-weight:400">步骤里写的用量是 ${r.s} 人份，食材表已按 ${s} 人份换算。${s > r.s ? '量变多时，炒菜分两锅，炖煮时间不变。' : ''}</p>` : ''}</div></div>`;
 }
 
 /* ---------- 菜单 ---------- */
 function drawMenu() {
   const a = Object.entries(D.menu).filter(([id]) => BY[id]).sort((x, y) => (x[1].d || 9) - (y[1].d || 9) || (x[1].at || 0) - (y[1].at || 0));
   $('v-menu').innerHTML = `<div class="head"><h2>${a.length ? `菜单里有 ${a.length} 道菜` : '菜单还是空的'}</h2><div class="row"><button class="btn line" data-combo>帮我配一荤一素一汤</button>${a.length ? '<a class="btn" href="#shopping">去看购物清单</a>' : ''}</div></div>
-${a.length ? `<ul class="menu">${a.map(([id, v]) => { const r = BY[id]; return `<li><a class="pic" href="#${id}" style="background:${GROUND[r.t]}" tabindex="-1">${dishArt(r)}</a><div><h3><a href="#${id}">${r.n}</a></h3><div class="meta"><span>${r.m} 分钟</span><span>${r.e}</span></div></div>
+${a.length ? `<ul class="menu">${a.map(([id, v]) => { const r = BY[id]; return `<li><a class="pic" href="#${id}" style="background:${GROUND[r.t]}" tabindex="-1">${pic(r)}</a><div><h3><a href="#${id}">${r.n}</a></h3><div class="meta"><span>${r.m} 分钟</span><span>${r.e}</span></div></div>
 <div class="ctl"><select data-day="${id}" aria-label="${r.n}安排在哪天">${DAYS.map((d, i) => `<option value="${i}"${(+v.d || 0) === i ? ' selected' : ''}>${d}</option>`).join('')}</select><span class="step"><button data-ms="${id}" data-n="-1" aria-label="减一人份">−</button><output>${+v.s || r.s} 人份</output><button data-ms="${id}" data-n="1" aria-label="加一人份">＋</button></span><button class="btn line" data-cooked="${id}">做完了</button></div></li>`; }).join('')}</ul>` : `<div class="empty"><p>在菜谱上点加号，菜就会放进来，所有食材自动合并成一张韩语购物清单。拿不定主意就让它帮你配。</p><a class="btn" href="#recipes">去挑菜</a></div>`}`;
 }
 function combo() {
@@ -266,13 +271,8 @@ $('addform').addEventListener('submit', e => {
 });
 addEventListener('hashchange', route);
 
-/* ---------- 开头的番茄炒蛋锅 ---------- */
-{
-  const r = rngOf('tomato-egg-pan'), P = ringPts(46, 128, r, 14);
-  const pick = k => k % 11 === 4 ? ['ring', '#4f9a3a', 1.5] : k % 5 === 1 || k % 5 === 3 ? ['wedge', '#e2351f', 2.7] : ['egg', '#ffc42e', 3];
-  const it = P.map((p, k) => [p, pick(k)]).sort((a, b) => (a[1][0] === 'ring') - (b[1][0] === 'ring'));
-  $('pan').innerHTML = `<g transform="translate(330 210)"><path d="M-132 92L-262 168" stroke="#160a11" stroke-width="40" stroke-linecap="round"/><path d="M-150 98L-254 159" stroke="#4a2a38" stroke-width="10" stroke-linecap="round"/><circle r="196" cy="10" fill="#a8210f"/><circle r="194" fill="#160a11"/><circle r="182" fill="#3b2130"/><circle r="166" fill="#23121b"/><path d="M-150 10C-160-90-60-160 30-148 120-140 160-60 148 20 140 110 60 156-20 148-100 146-146 90-150 10z" fill="#f0703a"/><path d="M-136 8C-144-80-56-144 28-134 108-126 146-54 134 18 126 98 54 142-18 134-90 132-132 80-136 8z" fill="#f58a45"/>${it.map(([[x, y], [s, c, z]]) => at(x, y, r() * 360, (z * (.85 + r() * .35)).toFixed(2), shape(s, c, r))).join('')}<path d="M-168-70A182 182 0 0 1-60-172" stroke="#7a5264" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
-}
+/* ---------- 开头的照片墙 ---------- */
+$('wall').innerHTML = ['mapo-tofu', 'pizza', 'pc-hongshaorou', 'dapanji', 'tomato-egg', 'pancakes'].filter(i => PH[i]).map(i => `<a href="#${i}"><img src="img/${i}.jpg" alt="${BY[i].n}" width="800" height="600"></a>`).join('');
 
 /* ---------- 启动 ---------- */
 $('total').textContent = RECIPES.length;
