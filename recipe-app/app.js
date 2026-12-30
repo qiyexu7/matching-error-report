@@ -78,7 +78,7 @@ try { F.pot = localStorage.getItem('ckb-pot') || 'f'; } catch {}
 /* ---------- 菜的图片：有照片用照片，没有就用手绘 ---------- */
 const PH = window.PHOTOS || {};
 const pic = (r, eager) => PH[r.id] ? `<img src="img/${r.id}.jpg" alt="${r.n}" width="800" height="600" decoding="async"${eager ? '' : ' loading="lazy"'}>` : dishArt(r);
-const credit = r => { const p = PH[r.id]; return p ? `<p class="credit">${p.near ? '图为相近菜式，仅供参考。' : ''}照片：<a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.by)}</a>，<a href="${esc(p.licurl)}" target="_blank" rel="noopener">${esc(p.lic)}</a>，经裁剪缩放</p>` : ''; };
+const credit = r => { const p = PH[r.id]; return p ? `<p class="credit">${p.near ? (p.near === 1 ? '图为相近菜式，仅供参考' : esc(p.near)) + '。' : ''}照片：<a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.by)}</a>，${p.licurl ? `<a href="${esc(p.licurl)}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : esc(p.lic === 'Public domain' ? '公有领域' : p.lic)}，经裁剪缩放</p>` : ''; };
 
 /* ---------- 菜谱列表 ---------- */
 const hotTxt = h => ['', '微辣', '中辣', '很辣'][h];
