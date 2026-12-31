@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>做饭应用竞品体验</title>
+<meta name="claude:search" content="给在韩国做饭的中文用户写的竞品分析：逐个看韩国、中文和全球的菜谱与买菜应用用起来怎么样，哪里好用、哪里卡住。含一张能力对照表、一次中文与韩语搜索的实测、商店评论统计、每个应用的使用体验卡，以及「今晚吃什么」接下来先改什么。番茄红配蛋黄色。也叫竞对分析、应用体验报告、UX review。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+QingKe+HuangYou&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1016);--ink:light-dark(#2a1220,#fbeee6);--soft:light-dark(#6d5560,#cbb3b8);--line:light-dark(#eadfe0,#43303a);--panel:light-dark(#fff3d1,#33202a);--red:#e23a24;--redink:light-dark(#c42a16,#ff8a72);--yolk:#ffc42e;--dark:#2a1220;--off:light-dark(#e6d9dc,#4d3843)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1{font-family:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;font-weight:400;font-size:clamp(33px,5.2vw,52px);line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,31px);font-weight:900;line-height:1.3;text-wrap:balance}
+h3{font-size:18px;font-weight:900;line-height:1.4}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,3vw)}
+.ko{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+section{padding-block:clamp(36px,5vw,64px)}
+section+section{border-top:1px solid var(--line)}
+.lead{max-width:44em;margin-top:12px;font-size:17px}
+p.lead+p.lead{margin-top:10px}
+.small{font-size:14px;color:var(--soft);max-width:52em}
+
+.hero{background:var(--dark);color:#fff8ee;padding-block:clamp(28px,4vw,52px)}
+.hero .lead{color:#f3dfd8}
+.hero .small{color:#d9c0c4;margin-top:14px}
+.grid{margin-top:26px;border-top:1px solid #59404e}
+.r{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(6,minmax(0,1fr));align-items:center;border-bottom:1px solid #46303c;min-height:46px}
+.r>*{padding:6px 4px;text-align:center;font-size:14px;line-height:1.35}
+.r>:first-child{text-align:start;padding-left:0;font-size:15px;font-weight:700}
+.r>:first-child small{display:block;font-weight:500;color:#cdb2b9;font-size:13px}
+.r.h>*{font-weight:700;color:#ffdf8f;font-size:14px}
+.r.me{background:var(--red);margin-inline:-10px;padding-inline:10px;border-radius:10px;border-bottom:0}.r.me small{color:#ffe3d6}
+.d{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;border:2px solid var(--yolk)}
+.y{background:var(--yolk)}.p{background:linear-gradient(90deg,var(--yolk) 50%,transparent 50%)}
+.n{border-color:#8a6d7a}.u{border:0;width:auto;height:auto;border-radius:0;color:#cdb2b9;font-weight:700}
+.me .d{border-color:#fff}.me .y{background:#fff}.me .p{background:linear-gradient(90deg,#fff 50%,transparent 50%)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px;color:#f3dfd8}.key span{display:flex;align-items:center;gap:7px}
+
+nav{background:var(--red);color:#fff;z-index:9}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font-weight:700;font-size:15px}
+nav a:first-child{margin-left:-12px}
+@media(min-width:900px){nav{position:sticky;top:0}}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:26px}
+.box{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:99px;padding:8px 18px;font-size:19px;font-weight:700}
+.box small{font-weight:500;color:var(--soft);font-size:14px}
+.res{list-style:none;margin-top:12px}
+.res li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.res b{color:var(--redink)}.res .ok b{color:var(--ink)}
+.score{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin-top:30px}
+.score>*{padding:10px 0;border-bottom:1px solid var(--line)}
+.score .hd{font-weight:700;font-size:14px;color:var(--soft)}
+.dots{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-weight:700}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--off)}.dots i.on{background:var(--red)}.dots span{margin-left:6px}
+
+.bars{margin-top:26px;display:grid;gap:16px}
+.bar b{font-weight:700}.bar .t{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar .k{height:22px;background:var(--off);border-radius:5px;margin-top:5px;overflow:hidden}.bar .k i{display:block;height:100%;background:var(--red)}
+.bar p{font-size:14px;color:var(--soft);margin-top:3px}
+
+.app{padding-block:34px;border-top:1px solid var(--line)}
+.app:first-of-type{border-top:0}
+.app header{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 40px;align-items:end}
+.app h3{font-size:25px}.app h3 .ko{font-size:16px;font-weight:500;color:var(--soft);margin-left:8px}
+.app .say{font-size:18px;font-weight:700;margin-top:4px}
+.app .fact{font-size:14px;color:var(--soft)}
+.ux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:18px}
+.ux div{padding:11px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px}
+.ux dt{font-weight:900}
+.ux em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
+.q{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin-top:18px}
+.q li{font-size:15px}.q small{display:block;font-size:13px;color:var(--soft)}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:20px;border-radius:12px;overflow:hidden}
+.take p{padding:14px 18px;background:var(--panel)}.take p+p{background:var(--dark);color:#fff8ee}
+.take b{display:block}
+.src{font-size:14px;margin-top:12px;color:var(--soft)}
+.grp{background:var(--panel);padding:10px 16px;border-radius:8px;font-weight:900;margin-top:26px}
+
+table{border-collapse:collapse;width:100%;margin-top:22px;font-size:15px}
+th,td{text-align:start;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft)}
+td:first-child{font-weight:700}
+.todo{list-style:none;counter-reset:n;margin-top:22px}
+.todo li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) minmax(0,.7fr);gap:6px 32px;padding:18px 0;border-top:1px solid var(--line)}
+.todo h3{font-size:18px}.todo .sz{font-size:14px;color:var(--soft)}
+.why{background:var(--red);color:#fff}.why .lead{color:#fff}.why+section{border-top:0}
+.why .two>div{border-top:2px solid #fff;padding-top:12px}.why a{color:#fff}.why .small{color:#ffe9e2}
+.plain{margin:14px 0 0 1.2em;max-width:52em}.plain li{margin-bottom:8px}
+@media(max-width:760px){
+ .two,.app header,.ux,.q,.take,.todo li{grid-template-columns:minmax(0,1fr)}
+ .r{grid-template-columns:minmax(0,1.9fr) repeat(6,minmax(0,1fr))}.r>*{padding-inline:2px}.r.h>*{font-size:13px}.r>:first-child{font-size:14px}
+ .res li{font-size:15px}.score{gap:0 10px}.dots i{width:9px;height:9px;}.dots{gap:3px}.dots span{margin-left:3px}
+ table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) "：";font-weight:700}
+}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="wrap">
+<h1>还没看到谁把「看中文菜谱」和「在韩国买菜」完整接起来</h1>
+<p class="lead">我看了 9 个应用。每一步都有人做得好，但韩国的菜谱应用不懂中文，中文的菜谱应用不管你在韩国怎么买。最接近的是「做来吃」：有简体中文界面，能把食材一键放进 Coupang 购物车，只是每天免费 2 次，之后要看广告或付费。它的中文模式好不好用，我没法安装来试，值得你亲手试一次。</p>
+<div class="grid" id="grid" role="table" aria-label="各产品能不能做到这六件事"></div>
+<div class="key"><span><i class="d y"></i>做得到</span><span><i class="d p"></i>做到一半</span><span><i class="d n"></i>做不到</span><span><b class="u">？</b>没查到</span></div>
+<p class="small">查看日期 2026-12-31。依据是应用商店页面、商店用户评论，以及两个网页版的实际操作；手机 App 我没法安装，没有上手用过。</p>
+</div></div>
+
+<nav aria-label="章节"><div class="wrap scroll"><a href="#test">搜索实测</a><a href="#reviews">大家在抱怨什么</a><a href="#apps">逐个体验</a><a href="#others">不是菜谱但也抢这件事</a><a href="#pain">真正的痛点</a><a href="#next">我们先改什么</a><a href="#limits">证据和限度</a></div></nav>
+
+<main>
+<section id="test"><div class="wrap">
+<h2>菜谱都在，卡住人的是语言</h2>
+<p class="lead">万个食谱是韩国最大的菜谱应用。我在它的网页版搜索框里，用中文和韩语各搜一次「番茄炒蛋」。下面是真实返回的前 5 条，菜名由我翻译。</p>
+<div class="two">
+<div><div class="box">番茄炒蛋</div><ul class="res"><li><b>✕</b>奶油辣酱意面</li><li><b>✕</b>凉拌菠菜</li><li><b>✕</b>菠菜蒜油意面</li><li><b>✕</b>快手杂菜</li><li><b>✕</b>圆白菜炒鱼糕</li></ul></div>
+<div><div class="box"><span class="ko">토마토달걀볶음</span><small>番茄炒蛋</small></div><ul class="res ok"><li class="ok"><b>✓</b>当早餐的番茄炒蛋</li><li class="ok"><b>✓</b>白种元版番茄炒蛋</li><li class="ok"><b>✓</b>番茄炒蛋</li><li class="ok"><b>✓</b>早午餐番茄炒蛋</li><li class="ok"><b>✓</b>西兰花番茄炒蛋</li></ul></div>
+</div>
+<div class="score" id="score"></div>
+<p class="small" style="margin-top:14px">统计每次搜索的前 8 条里，有几条真的是这道菜（或用高压锅做的菜）。中文也会返回几千条，所以看上去像搜到了，其实不对。</p>
+<p class="lead"><b>我们自己也没全过。</b>同样的四个中文词，「今晚吃什么」都能搜到；但搜「西红柿」「西红柿炒鸡蛋」「意大利面」都是 0 条，因为应用里只写了「番茄」和「意面」。用韩语菜名 <span class="ko">마파두부</span>（麻婆豆腐）搜，也是 0 条。</p>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+<h2>最惹人烦的不是菜谱少，是打不开、登不上、收藏没了</h2>
+<p class="lead">我数了四个韩国应用在 Google Play 页面上显示的 2026 年评论，一共 75 条。其中 31 条在说同一类事：打不开、登录不了，或者菜谱存不进去。</p>
+<div class="bars" id="bars"></div>
+<p class="small" style="margin-top:18px">页面显示哪些评论由 Google 挑选，不是随机抽样，所以只能看出「抱怨什么」，不能当成发生率。另有 7 条抱怨广告或次数限制，2 条抱怨存多了找不到、分类丢失。</p>
+</div></section>
+
+<section id="apps"><div class="wrap">
+<h2>逐个看：用起来怎么样</h2>
+<p class="lead">每条后面注明依据：「实测」是我打开网页操作过，「商店页」是开发者自己写的，「评论」是用户写的。韩语和英语评论由我翻译，长的有删节。</p>
+<div id="list"></div>
+</div></section>
+
+<section id="others"><div class="wrap">
+<h2>有些产品不是菜谱应用，也在抢「吃什么、买什么」</h2>
+<p class="lead">这部分来自媒体报道的搜索摘要，我没能打开原文，也没有亲自试用。</p>
+<table class="stack"><thead><tr><th>产品</th><th>用起来是什么样</th><th>对在韩中文用户的卡点</th></tr></thead><tbody>
+<tr><td>ChatGPT</td><td>可以用中文问做法和韩语食材词。12 月起，它的购物代理能在 <a href="https://www.aitimes.com/news/articleView.html?idxno=218051">Gmarket 和 Kurly</a> 找货。</td><td>进不了 Coupang：Coupang 从 12 月 4 日起<a href="https://www.etoday.co.kr/news/view/2656285">不让未经批准的外部 AI 访问</a>。它给的韩语词准不准，没有测过。</td></tr>
+<tr><td>Naver Bird</td><td>说一句想吃什么，它列食材并装好 Kurly 购物车（<a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01282486645679504">记者体验</a>）。另一次买日用品的测试里，它用 2 分钟，人用 <a href="https://www.hankyung.com/article/202612241260g">12 分钟</a>。</td><td>韩文界面，要朋友邀请，还要实名验证。</td></tr>
+<tr><td><span class="ko">오아시스마켓</span>（绿洲超市）</td><td>问一道菜，它给做法，并把整组食材<a href="https://zdnet.co.kr/view/?no=20260417192837">加进购物车</a>。4 月上线。</td><td>没查到中文界面；只能买它自家的货。</td></tr>
+<tr><td>HungryPanda</td><td><a href="https://www.extrabux.com/chs/guide/6557297">全中文</a>，能送华人超市的商品。</td><td>没查到菜谱。报道提到的首尔服务区只有 <a href="https://www.etnews.com/20250609000249">5 个区</a>（2025-06）。</td></tr>
+<tr><td>小红书</td><td>很可能已经有人在分享「韩国买菜韩语词」。</td><td>我这边搜不了，这是整份分析最大的空白。</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="why" id="pain"><div class="wrap">
+<h2>真正要解决的四个痛点</h2>
+<div class="two">
+<div><h3>想吃这道菜，但不知道韩语该搜什么</h3><p>中文网页给的译法会打架：<a href="https://zhidao.baidu.com/index/?word=%E7%94%9F%E6%8A%BD+%E7%94%A8%E9%9F%A9%E8%AF%AD%E6%80%8E%E4%B9%88%E8%AF%B4">有的</a>把老抽对应成 <span class="ko">진간장</span>（韩式浓酱油），我们用的是 <span class="ko">노두유</span>（老抽）。看过的菜谱应用里，没查到一家有中韩食材对照。这是我们最该做好的一件事。</p></div>
+<div><h3>几道菜的食材，要自己归总和换算</h3><p>做菜GO 问过 102 个人：68.6% 嫌整理食材麻烦，52.9% 嫌算份量麻烦（<a href="https://www.openads.co.kr/content/contentDetail?contsId=20890">自办调查</a>，没写明怎么找的人）。合并清单正对这一点。</p></div>
+<div><h3>做菜时手忙脚乱，还要来回翻</h3><p>有人抱怨要一直往上翻去看用量，有人希望屏幕别自动熄灭。分步、计时、屏幕常亮，这三样我们都有；步骤里的用量还不会跟着人数变。</p></div>
+<div><h3>被广告、登录和次数限制打断</h3><p>别家要么先看广告，要么登录一坏收藏就没了。不赚钱反而是优势：我们可以没有广告、不要登录、不限次数。</p></div>
+</div>
+<p class="small" style="margin-top:24px">还缺一块：没有找到任何直接询问在韩华人怎么做饭买菜的调查。前两条的证据来自网页和韩国用户，应该再问问身边 5 到 10 个人。</p>
+</div></section>
+
+<section id="next"><div class="wrap">
+<h2>「今晚吃什么」先改这六件事</h2>
+<p class="lead"><b>动手之前，先花 10 分钟装一次做来吃。</b>切成中文，分享一个川菜视频进去，看两点：食材给的是中文还是韩语，点进 Coupang 能不能搜到对的货。如果都没问题，我们就不必重复它，专心做「不用找视频、不限次数、中文菜现成」这三点。</p><p class="lead">下面六件按「能省掉多少卡顿」排序，不按难度。</p>
+<ol class="todo">
+<li><h3>叫法不同也能搜到</h3><p>西红柿和番茄、意大利面和意面、土豆和马铃薯，都要搜得到；韩语菜名也要认。这是实测出来的毛病。</p><p class="sz">改动小</p></li>
+<li><h3>把 259 个韩语词逐个点一遍</h3><p>在 Coupang 和 Gmarket 看第一屏有没有对的货，不对就换词，并标上核对日期。词不准，后面全白搭。</p><p class="sz">费时间，需要人看</p></li>
+<li><h3>每家一份数据</h3><p>现在菜单、收藏和清单是所有打开的人共用一份。只有自家用没问题；分享给别人之前必须分开，否则会互相改清单。</p><p class="sz">分享前必做</p></li>
+<li><h3>步骤里的用量跟着人数变</h3><p>食材表会按人数换算，步骤文字不会。做 4 人份时，步骤里还写着 2 人份的量。</p><p class="sz">改动中等</p></li>
+<li><h3>贴一段中文菜谱，自动配韩语词</h3><p>从做来吃、做菜GO 学来的：别人处看到的菜，贴进来就能变成购物清单。先问问身边的人需不需要，再做。</p><p class="sz">改动大，先确认需要</p></li>
+<li><h3>收藏能备份</h3><p>万个食谱有人存了几百道，登录一坏就全看不到。我们应该能把收藏和清单一键复制出来；现在只有清单能复制。</p><p class="sz">改动小</p></li>
+</ol>
+<h3 style="margin-top:26px">先不做</h3>
+<p class="lead" style="margin-top:6px">广告、强制登录、次数限制，同行都因为这些挨骂。继续加菜、冰箱拍照认食材、AI 现编菜谱，别人做得更大，也不是现在卡住人的地方。自动抓 Coupang 价格有违规风险。</p>
+<h3 style="margin-top:26px">怎样算真的有用</h3>
+<ul class="plain"><li>从想吃到点开商城，3 分钟以内。</li><li>点开 Coupang 后，10 个词里至少 9 个第一屏就有对的货。</li><li>找几家朋友用四周，第四周还有人每周用它列清单。</li></ul>
+<p class="small">这三条标准是我定的起点，不是行业标准。</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+<h2>哪些能信，哪些还要核实</h2>
+<ul class="plain">
+<li><b>比较可靠：</b>评分、更新日期、语言、价格、评论原文，都是 2026-12-31 在应用商店页面看到的。两个网页版（万个食谱、我们的餐桌）是我实际打开的。</li>
+<li><b>没有上手：</b>所有手机 App 都没装过，也没有登录过账号。动画顺不顺、广告多久能关，只能靠用户评论。</li>
+<li><b>网页版不等于 App：</b>我打开的是电脑版网页，图片服务器在我这边打不开，所以没有截图，也不评价外观。</li>
+<li><b>Samsung Food 的网站</b>拒绝自动访问，我没有绕过去，只看了商店页。</li>
+<li><b>没覆盖：</b>小红书、微信小程序、抖音。奋韩网有一篇提到「满足你中国胃的小程序」的<a href="https://www.icnkr.com/thread-7664847-1-1.html">帖子</a>，值得你手动点开看看。</li>
+<li><b>可能用得上的人：</b>估计约 0.16M，等于 142K 非朝鲜族中国籍居民（<a href="https://www.newsis.com/view/NISX20261221_0003917159">2026-05 调查</a>，15 岁以上）加 17K 台湾籍居民。这里假设朝鲜族多数能读韩文，没有验证过。</li>
+</ul>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// y 做得到 · p 一半 · n 做不到 · u 没查到
+const HEAD=['中文找菜','过韩语关','在韩国买到','合并清单','跟着做','不打扰'];
+const G=[
+['今晚吃什么','我们自己','ppyyyy',1],
+['做来吃','视频转菜谱','puyyyn'],
+['做菜GO','视频转菜谱','nnyyyp'],
+['菜谱O','视频转菜谱','nnpuyp'],
+['万个食谱','韩国菜谱库','nnyppn'],
+['我们的餐桌','韩国菜谱库','nnpuyp'],
+['下厨房海外版','中文菜谱','ynnuyn'],
+['懒饭','中文菜谱','ynnuyp'],
+['吃货街Korea','中文买菜','nyynnu'],
+['Samsung Food','全球菜谱','nnnypp']];
+const T={y:'做得到',p:'做到一半',n:'做不到',u:'没查到'};
+$('grid').innerHTML=`<div class="r h" role="row"><span role="columnheader">产品</span>${HEAD.map(h=>`<span role="columnheader">${h}</span>`).join('')}</div>`+G.map(([n,s,v,me])=>`<div class="r${me?' me':''}" role="row"><span role="rowheader">${n}<small>${s}</small></span>${[...v].map(c=>`<span role="cell">${c==='u'?'<b class="u" aria-label="没查到">？</b>':`<i class="d ${c}" role="img" aria-label="${T[c]}"></i>`}</span>`).join('')}</div>`).join('');
+
+const dots=n=>`<div class="dots" role="img" aria-label="8 条里对 ${n} 条">${Array.from({length:8},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<span>${n}/8</span></div>`;
+$('score').innerHTML='<div class="hd">要找的</div><div class="hd">用中文搜</div><div class="hd">用韩语搜</div>'+[['番茄炒蛋','토마토달걀볶음',0,8],['麻婆豆腐','마파두부',1,8],['鱼香茄子','어향가지',1,8],['高压锅','압력솥',0,8]].map(([z,k,a,b])=>`<div><b>${z}</b> <span class="ko">${k}</span></div><div>${dots(a)}</div><div>${dots(b)}</div>`).join('');
+
+$('bars').innerHTML=[['万个食谱',10,15,'11 月更新后集中爆发，用 Kakao 或 Naver 登录的人看不到收藏'],['做来吃',8,20,'一直转圈、分享后存不进去；11、12 月的更新说明里修了其中几个'],['做菜GO',8,20,'白屏、更新后打不开，多数在 6 到 9 月'],['菜谱O',5,20,'第三方账号登录不了，有人登录后记录没了']].map(([n,a,b,t])=>`<div class="bar"><div class="t"><b>${n}</b><span>${b} 条里有 ${a} 条</span></div><div class="k"><i style="width:${a/b*100}%"></i></div><p>${t}</p></div>`).join('');
+
+const A=[
+{g:'视频转菜谱：最值得学，也最接近我们'},
+{n:'做来吃',k:'해먹으리',say:'最接近的对手。评价不错，但免费额度太紧。',f:'App Store 4.7（283 人），Google Play 4.7，10K+ 安装。12 种语言，含简体中文。本周还在更新。',
+u:[['找菜','把 YouTube、Instagram 的视频分享进来，AI 整理成菜谱；自己也有约 20K 道。中文搜得准不准没测过。','商店页'],['照着做','点一个步骤，直接跳到视频里那一段。可以问「没有鱼露用什么代替」，也能让它改成 2 人份、少辣。','商店页'],['买食材','不同菜的食材汇总在一张清单里。10 月起可以把清单一次放进 Coupang、<span class="ko">오아시스</span>（绿洲超市）、<span class="ko">오늘의집</span>（今日之家）的购物车。','更新说明'],['打扰','登录后每天免费 2 次，超过要看广告或买点数，30 点 9.9K 韩元。11 月又加了全屏广告。','商店页']],
+q:[['链接一贴就自动填好，简直是新世界……第二天想存第 1 道，却说要付钱或者看广告。','2026-11-05，2 星'],['每存一道菜，基本要看至少两个广告，广告还特别长，中途不能关。','2026-12-04，1 星']],
+a:'清单一键进购物车；步骤能跳到视频对应位置。',b:'把核心功能锁在次数后面。还有一点要亲自试：切到中文后，食材词会不会也变成中文，那样反而搜不到货。',
+s:[['App Store','https://apps.apple.com/kr/app/id6748438087'],['Google Play','https://play.google.com/store/apps/details?id=com.vivivava.hemogry.app&hl=zh_CN&gl=KR']]},
+{n:'做菜GO',k:'요리GO',say:'想法最完整、分析免费，可惜常常打不开。',f:'App Store 4.4（35 人），Google Play 3.9，1K+ 安装。没查到中文。11 月 26 日更新。',
+u:[['找菜','贴 Reels、Shorts、TikTok 或博客链接，它列出食材和步骤；也能用文字或截图。','商店页'],['照着做','每一步标出对应视频的第几秒，改人数时用量自动变。','商店页'],['买食材','勾选要买的，跳到 Coupang 或 Kurly；比较两家总价，还把不同包装换算成每 100 克的价格。','商店页'],['打扰','分析全部免费。但 20 条 2026 年评论里，8 条说打不开或登不上。','评论']],
+q:[['以前存了视频，真要做时还得重新找食材。这个贴链接就列好，还能连到 Coupang 或 Kurly，真的方便。','2026-06-05，App Store'],['存了 100 多道菜谱，App 打不开，重装后 Google 登录也不行，很为难。','2026-09-21，1 星']],
+a:'按每 100 克比价；步骤和用量跟着人数变。',b:'功能铺得快、基础不稳。AI 还会认错菜名：有人存的是「登村涮锅」，变成了「香辣土豆涮锅」。',
+s:[['App Store','https://apps.apple.com/kr/app/id6762266734'],['Google Play','https://play.google.com/store/apps/details?id=com.yorigo.mobile&hl=ko&gl=KR']]},
+{n:'菜谱O',k:'레시피오',say:'菜谱信息最全，标了花费和热量。',f:'App Store 4.7（168 人），Google Play 4.6，10K+ 安装。韩、英、日文。每月 2.9K 韩元，每年 24.9K 韩元。',
+u:[['找菜','自称 200K+ 道，能按食材、时间、花费和热量筛。','商店页'],['照着做','每道菜标出预计食材费、准备时间和烹饪时间，图片是 AI 生成的。','商店页'],['买食材','有用户提到会直接出现购买链接；跳到哪家没查到。','评论'],['打扰','有广告。3 月有用户反映，自己存的菜谱所有人都能看到，还显示名字。','评论']],
+q:[['没有搜索，也不能按种类分，菜谱存多了就不会再用，最后又回到记事本。','2026-04-03，3 星；5 月已有人提到能分文件夹'],['有了它，不用在做菜时一直暂停、重放视频，省了好多时间。','2026-10-22，App Store']],
+a:'每道菜标大概花多少钱。',b:'用 AI 生成的图代替成品照；把个人内容默认公开。',
+s:[['App Store','https://apps.apple.com/kr/app/id6758214712'],['Google Play','https://play.google.com/store/apps/details?id=kr.recipio.app&hl=ko&gl=KR']]},
+{g:'韩国菜谱库：内容最多，中文用户进不去'},
+{n:'万个食谱',k:'만개의레시피',say:'菜最全，但最近的更新把老用户得罪了。',f:'App Store 4.4（7K 人），Google Play 4.8，5M+ 安装。只有韩文。去广告半年 4.4K 韩元。本周还在更新。',
+u:[['找菜','用韩语很准，用中文几乎全错（见上面的实测）。分类很细，但没有高压锅这一项，要靠搜索，约 398 条。','实测'],['照着做','步骤配图，有用户评价和「怎么挑、怎么切」的小知识。我打开的麻辣烫，干豆腐写的是「想吃多少放多少」，大葱是「半把」，新手不好把握。','实测'],['买食材','每样食材旁边都有「购买」按钮，点了打开 Coupang 搜索，中间经过一道广告跳转。App 里有购物备忘，能不能把几道菜合并没查到。','实测'],['打扰','开屏全屏广告是老问题，今年仍有人抱怨变多。','评论']],
+q:[['收藏了几百道，突然被退出登录，Kakao 登录点了没反应，可我的收藏全在那个账号里。','2026-11-23，1 星'],['同一道菜能看到很多人的做法，挑一个适合自己的照着做，很方便。','2019-12-10，App Store']],
+a:'食材旁直接放购买按钮，和我们想到一块了；用户做完晒图写评价，能判断菜谱靠不靠谱。',b:'把收藏绑死在第三方登录上，一次更新就全看不到。',
+s:[['网页版麻辣烫','https://www.10000recipe.com/recipe/6911011'],['App Store','https://apps.apple.com/kr/app/id494190282'],['Google Play','https://play.google.com/store/apps/details?id=com.ezhld.recipe&hl=ko&gl=KR']]},
+{n:'我们的餐桌',k:'우리의식탁',say:'菜谱最适合新手，但越来越像商城。',f:'App Store 4.7（4.6K 人），Google Play 4.1，1M+ 安装。韩文，商店页也列了英文。本周还在更新。',
+u:[['找菜','有「中餐」分类，每道菜标难度和时间。专业团队写的菜谱，做法统一。','实测'],['照着做','有过程照片和计时器。网页版看到第 2 步就提示「登录后没有广告」，另一个按钮写着「算了，忍着看」。','实测'],['买食材','我打开的辣椒紫菜包饭，推荐商品是电动切碎机和菜刀，不是食材。','实测'],['打扰','网页首页读到的几乎全是团购：红薯、酱螃蟹、推车、电热毯。','实测']],
+q:[['看着菜谱做的时候，要一直拉回上面看用量，希望步骤里再写一遍。','2020-01-16，App Store'],['希望看菜谱的时候，屏幕不要自动熄灭。','2022-03-24，4 星']],
+a:'过程照片让新手敢动手；食材处理方法单独成篇。',b:'首页卖货盖过菜谱；把菜谱截断来逼登录。',
+s:[['网页版菜谱','https://wtable.co.kr/recipes'],['App Store','https://apps.apple.com/kr/app/id1090371750'],['Google Play','https://play.google.com/store/apps/details?id=com.culturehero.wifetable&hl=ko&gl=KR']]},
+{g:'中文应用：看得懂，但不管你在韩国'},
+{n:'下厨房海外版',k:'',say:'中文菜谱社区，今年被视频广告拖累。',f:'韩国区 App Store 4.8（18 人），美国区 4.8（1.5K 人）。简体中文和英文。会员每月 3.99 美元。',
+u:[['找菜','按节气、榜单推荐，能看到「两万多人做过」的菜。','商店页'],['照着做','别人做完会传照片，能看出是不是只有自己翻车。','评论'],['买食材','有海外用户说完全不能在里面下单（2022 年）。没查到韩语食材名。','评论'],['打扰','美国区页面能看到的 8 条评论里，5 条在骂广告。','评论']],
+q:[['每次想用都先跳出广告页，一道菜谱都没看到。','2026-12 下旬，美国区'],['打开和换页都是 30 秒广告。以前没有广告，现在怎么这么多。','2026-12-20，美国区']],
+a:'「我也做了」的照片，比文字更让人放心。',b:'开屏和换页的视频广告。',
+s:[['韩国区','https://apps.apple.com/kr/app/id6744317101'],['美国区','https://apps.apple.com/us/app/id6744317101']]},
+{n:'懒饭',k:'',say:'最照顾新手的中文菜谱，用量写得很清楚。',f:'韩国区 App Store 4.8（75 人）。简体、繁体中文和英文。会员每月约 2K 到 4.4K 韩元。本周还在更新。',
+u:[['找菜','团队自己研发，偏家常，适合新手。','商店页'],['照着做','1 分钟短视频，用量精确到克和毫升，写明炖煮多久，尽量不写「适量」「少许」。','商店页'],['买食材','没查到清单功能，也没有韩语食材名。','商店页'],['打扰','有会员。商店页看不到文字评论，好不好用无从判断。','商店页']],
+q:[],a:'用量精确、时间写死，难步骤附防翻车提示。',b:'没看到明显的坑，只是帮不了你在韩国买菜。',
+s:[['韩国区','https://apps.apple.com/kr/app/id1377082167']]},
+{n:'吃货街Korea',k:'',say:'专给在韩华人买菜，但两年没更新。',f:'Google Play 1K+ 下载，没有评分，最后更新 2024-11-30。韩国区 App Store 页面今天打不开。',
+u:[['找菜','没查到菜谱。','商店页'],['照着做','没有。','商店页'],['买食材','中文下单，中国食品、蔬菜、肉都有，还有拼单，不用懂韩语。','官网摘要'],['打扰','没有评论可看。','商店页']],
+q:[],a:'按中文习惯给食材分类。',b:'只能买自家的货，断更后用户就没处可去。我们跳到大商城，不受这个影响。',
+s:[['Google Play','https://play.google.com/store/apps/details?id=io.chihuojie.net&hl=zh_CN&gl=KR']]},
+{g:'全球应用'},
+{n:'Samsung Food',k:'',say:'很会排一周菜单，在韩国却买不了食材。',f:'韩国区 App Store 4.4（10 人），Google Play 4.2，1M+ 安装。7 种语言，没有中文。高级版每月 9.9K 韩元。',
+u:[['找菜','240K+ 道，能按 14 种饮食方式筛；能从任何网站收菜谱。','商店页'],['照着做','逐步烹饪模式在付费版里。','商店页'],['买食材','能把一周菜单变成清单，和家人共用。韩国<a href="https://dealsite.co.kr/articles/155243">还不能直接买食材</a>（2026-01 报道）。','商店页、媒体'],['打扰','偶尔报错，说找不到菜谱。','评论']],
+q:[['希望购物清单能连到 Coupang、易买得，直接买就好了。','2023-10-12，5 星'],['说好粘贴多行食材会自动分开，结果只认第一行，只能一个个输。','2026-11-29，3 星']],
+a:'一周菜单直接变成全家共用的清单。',b:'清单做得再好，最后一步买不了就断了。',
+s:[['App Store','https://apps.apple.com/kr/app/id1133637674'],['Google Play','https://play.google.com/store/apps/details?id=com.foodient.whisk&hl=ko&gl=KR']]}
+];
+$('list').innerHTML=A.map(x=>x.g?`<p class="grp">${x.g}</p>`:`<article class="app"><header><div><h3>${x.n}${x.k?`<span class="ko">${x.k}</span>`:''}</h3><p class="say">${x.say}</p></div><p class="fact">${x.f}</p></header>
+<dl class="ux">${x.u.map(([t,d,e])=>`<div><dt>${t}</dt><dd>${d} <em>${e}</em></dd></div>`).join('')}</dl>
+${x.q.length?`<ul class="q">${x.q.map(([t,d])=>`<li>“${t}”<small>${d}</small></li>`).join('')}</ul>`:''}
+<div class="take"><p><b>可以学</b>${x.a}</p><p><b>要避开</b>${x.b}</p></div>
+<p class="src">来源：${x.s.map(([t,h])=>`<a href="${h}">${t}</a>`).join('、')}</p></article>`).join('');
+for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+}
+</script>
+</body>
+</html>
